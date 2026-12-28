@@ -8,6 +8,7 @@
  */
 //
 //
+include_once(dirname(__FILE__) . '/homekit_text.inc.php');
 class homekit extends module
 {
     /**
@@ -23,6 +24,16 @@ class homekit extends module
         $this->title = "HomeKit";
         $this->module_category = "<#LANG_SECTION_DEVICES#>";
         $this->checkInstalled();
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        return homekit_text($key, $default);
     }
 
     /**
@@ -149,11 +160,11 @@ class homekit extends module
             safe_exec('systemctl stop homebridge.service', 1);
             sleep(2);
             @unlink($homebridge_home . '/cached/cachedAccessories');
-            $this->redirect("?ok_msg=" . urlencode('Stop command sent'));
+            $this->redirect("?ok_msg=" . urlencode($this->t('HOMEKIT_MSG_STOP_SENT', 'Stop command sent')));
         }
         if ($this->mode == 'service_start') {
             safe_exec('systemctl start homebridge.service', 1);
-            $this->redirect("?ok_msg=" . urlencode('Start command sent'));
+            $this->redirect("?ok_msg=" . urlencode($this->t('HOMEKIT_MSG_START_SENT', 'Start command sent')));
         }
 
         if ($this->mode == 'service_restart') {
@@ -164,7 +175,7 @@ class homekit extends module
             safe_exec('systemctl stop homebridge.service', 1);
             sleep(3);
             safe_exec('systemctl disable homebridge.service', 1);
-            $this->redirect("?ok_msg=" . urlencode('Disable command sent'));
+            $this->redirect("?ok_msg=" . urlencode($this->t('HOMEKIT_MSG_DISABLE_SENT', 'Disable command sent')));
         }
 
         if ($this->mode == 'service_enable') {
@@ -253,7 +264,7 @@ class homekit extends module
                 @unlink($filename);
             }
             $this->restartHomebridge(1);
-            $this->redirect("?ok_msg=" . urlencode('SYNC command sent. Restarting.'));
+            $this->redirect("?ok_msg=" . urlencode($this->t('HOMEKIT_MSG_SYNC_SENT', 'SYNC command sent. Restarting.')));
         }
 
         if ($this->view_mode == 'update_settings') {
@@ -280,7 +291,7 @@ class homekit extends module
                 $this->restartHomebridge();
             }
 			
-            $this->redirect("?ok_msg=".urldecode('Settings have been saved.'));
+            $this->redirect("?ok_msg=".urlencode($this->t('HOMEKIT_MSG_SETTINGS_SAVED', 'Settings have been saved.')));
         }
 
     }

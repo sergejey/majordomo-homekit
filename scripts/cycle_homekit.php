@@ -13,7 +13,7 @@ include_once(DIR_MODULES . 'homekit/homekit.class.php');
 $homekit_module = new homekit();
 $homekit_module->getConfig();
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . ' ' . sprintf($homekit_module->t('HOMEKIT_LOG_RUNNING', 'running %s'), basename(__FILE__)) . PHP_EOL;
 
 $client_name = "MajorDoMo HomeKit";
 $client_name = $client_name . ' (#' . uniqid() . ')';
@@ -54,7 +54,7 @@ if ($homekit_module->config['MQTT_AUTH']) {
         exit(1);
     }
 }
-echo "Subscribe to ".$query."/from/#".PHP_EOL;
+echo sprintf($homekit_module->t('HOMEKIT_LOG_SUBSCRIBE', 'Subscribe to %s/from/#'), $query).PHP_EOL;
 $topic[$query."/from/#"] = array("qos"=>0, "function"=>"procmsg"); 
 $mqtt_client->subscribe($topic, 0);
 $previousMillis = 0;
@@ -76,7 +76,7 @@ while ($mqtt_client->proc()) {
         $qos = 0;
         $retain = 0;
         if ($topic != '') {
-			echo date("H:i:s")." Send data to ".$mqtt_data['DATANAME'].": ".$value.PHP_EOL;
+			echo date("H:i:s").' '.sprintf($homekit_module->t('HOMEKIT_LOG_SEND_DATA', 'Send data to %s: %s'), $mqtt_data['DATANAME'], $value).PHP_EOL;
             $mqtt_client->publish($topic, $value, $qos, $retain);
         }
     }
@@ -103,10 +103,11 @@ function procmsg($topic, $msg)
 {
 	global $query;
 	global $modehomebridge;
+	global $homekit_module;
 	$length = strlen($query."/from/");
 	$topic = substr($topic, $length);
-	echo date("H:i:s")." Receive data from ". $topic.": ".$msg.PHP_EOL;
+	echo date("H:i:s").' '.sprintf($homekit_module->t('HOMEKIT_LOG_RECEIVE_DATA', 'Receive data from %s: %s'), $topic, $msg).PHP_EOL;
 	require(DIR_MODULES.'homekit/processHomebridgeMQTT.inc.php');
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($homekit_module->t('HOMEKIT_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));
