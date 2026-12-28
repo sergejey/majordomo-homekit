@@ -1,4 +1,5 @@
 <?php
+include_once(dirname(__FILE__) . '/homekit_text.inc.php');
 
 /*if (!isset($params['NEW_VALUE']) or !isset($params['OLD_VALUE'])){
 	registerError('homebridge', 'Отсутствуют необходимые переменные');
@@ -118,7 +119,7 @@ switch ($device1['TYPE']) {
 
                 $payload['characteristic'] = 'CurrentDoorState';
                 if ($debug_sync) {
-                    DebMes("MQTT to_set : " . json_encode($payload), 'homebridge');
+                    DebMes(sprintf(homekit_text('HOMEKIT_LOG_MQTT_TO_SET', 'MQTT to_set : %s'), json_encode($payload)), 'homebridge');
                 }
             } elseif ($open_type == 'door' || $open_type == 'window' || $open_type == 'curtains' || $open_type == 'shutters') {
                 $payload['characteristic'] = 'CurrentPosition';
@@ -128,7 +129,7 @@ switch ($device1['TYPE']) {
                     $payload['value'] = "100";
                 }
                 if ($debug_sync) {
-                    DebMes("MQTT to_set : " . json_encode($payload, JSON_UNESCAPED_UNICODE), 'homebridge');
+                    DebMes(sprintf(homekit_text('HOMEKIT_LOG_MQTT_TO_SET', 'MQTT to_set : %s'), json_encode($payload, JSON_UNESCAPED_UNICODE)), 'homebridge');
                 }
 				addToOperationsQueue("homekit_queue", "set", json_encode($payload, JSON_UNESCAPED_UNICODE));
                 $payload['characteristic'] = 'TargetPosition';

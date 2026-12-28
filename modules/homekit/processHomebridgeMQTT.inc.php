@@ -1,4 +1,5 @@
 <?php
+include_once(dirname(__FILE__) . '/homekit_text.inc.php');
 /*
     $topic=$property;
     $msg=(string)$value;
@@ -7,7 +8,7 @@
 $debug_sync = 0;
 
 if ($debug_sync) {
-    DebMes("MQTT ".$topic.": " . $msg, 'homebridge');
+    DebMes(sprintf(homekit_text('HOMEKIT_LOG_MQTT_MESSAGE', 'MQTT %s: %s'), $topic, $msg), 'homebridge');
 }
 
 $data = json_decode($msg, true);
@@ -28,7 +29,7 @@ if ($topic == 'response' && $modehomebridge) {
     $total = count($devices);
     if ($total > 0) {
         if ($debug_sync) {
-            DebMes("Got devices list", 'homebridge');
+            DebMes(homekit_text('HOMEKIT_LOG_GOT_DEVICES_LIST', 'Got devices list'), 'homebridge');
         }
         $modehomebridge = false;
         $to_remove = array();
@@ -44,13 +45,13 @@ if ($topic == 'response' && $modehomebridge) {
                 $payload = array();
                 $payload['name'] = $to_remove[$i];
                 if ($debug_sync) {
-                    DebMes("Homebridge: removing unknown device " . $payload['name'], 'homebridge');
+                    DebMes(sprintf(homekit_text('HOMEKIT_LOG_REMOVING_DEVICE', 'Homebridge: removing unknown device %s'), $payload['name']), 'homebridge');
                 }
 				addToOperationsQueue("homekit_queue", "remove", json_encode($payload, JSON_UNESCAPED_UNICODE));
             }
         } else {
             if ($debug_sync) {
-                DebMes("Nothing to remove", 'homebridge');
+                DebMes(homekit_text('HOMEKIT_LOG_NOTHING_TO_REMOVE', 'Nothing to remove'), 'homebridge');
             }
         }
     }
@@ -332,7 +333,7 @@ if ($topic == 'get' && $device['ID']) {
 // set status from HomeKit
 if ($topic == 'set' && $device['ID']) {
     if ($debug_sync) {
-        DebMes($device['TITLE'] . ' set ' . $data['characteristic'] . ' to ' . $data['value'], 'homebridge');
+        DebMes(sprintf(homekit_text('HOMEKIT_LOG_DEVICE_SET', '%s set %s to %s'), $device['TITLE'], $data['characteristic'], $data['value']), 'homebridge');
     }
     if (in_array($device['TYPE'], array('relay'))) {
         if ($data['characteristic'] == 'On') {

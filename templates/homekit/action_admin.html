@@ -2,21 +2,21 @@
 
 <div class="row">
     <div class="col-md-6">
-        <h3>HomeBridge service</h3>
+        <h3><#LANG_HOMEKIT_SERVICE#></h3>
         <div>
-        <a href="?mode=sync" class="btn btn-default btn-primary">Sync Accessories</a>
-        <a href="?mode=sync&reset_cache=1" class="btn btn-default btn-warning" onclick="return confirm('Warning: you will have to delete and add MajorDoMo accessory in the Home App on your iPhone/iPad. Please confirm.');">Full reset &amp; Sync Accessories</a>
+        <a href="?mode=sync" class="btn btn-default btn-primary"><#LANG_HOMEKIT_SYNC#></a>
+        <a href="?mode=sync&reset_cache=1" class="btn btn-default btn-warning" onclick="return confirm('<#LANG_HOMEKIT_RESET_CONFIRM#>');"><#LANG_HOMEKIT_FULL_RESET_SYNC#></a>
         </div>
         &nbsp;
         <div>
-            <a href="?mode=service_enable" class="btn btn-default">Enable service</a>
-            <a href="?mode=service_disable" class="btn btn-default">Disable service</a>
+            <a href="?mode=service_enable" class="btn btn-default"><#LANG_HOMEKIT_ENABLE_SERVICE#></a>
+            <a href="?mode=service_disable" class="btn btn-default"><#LANG_HOMEKIT_DISABLE_SERVICE#></a>
         </div>
         &nbsp;
         <div>
-            <a href="?mode=service_start" class="btn btn-default">Start</a>
-            <a href="?mode=service_stop" class="btn btn-default">Stop</a>
-            <a href="?mode=service_restart" class="btn btn-default">Restart</a>
+            <a href="?mode=service_start" class="btn btn-default"><#LANG_HOMEKIT_START#></a>
+            <a href="?mode=service_stop" class="btn btn-default"><#LANG_HOMEKIT_STOP#></a>
+            <a href="?mode=service_restart" class="btn btn-default"><#LANG_HOMEKIT_RESTART#></a>
         </div>
 
 
@@ -29,30 +29,30 @@
             <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
                 <legend><#LANG_SECTION_SETTINGS#></legend>
                 <div class="form-group">
-                    <label for="homebridge_home">Homebridge data path:</label>
+                    <label for="homebridge_home"><#LANG_HOMEKIT_DATA_PATH#></label>
                     <input type="text" name="homebridge_home" value="<#HOMEBRIDGE_HOME#>" id="homebridge_home" class="form-control">
                 </div>
                 <div class="form-group">
-                    <label for="homebridge_id">MajorDoMo accessory id:</label>
+                    <label for="homebridge_id"><#LANG_HOMEKIT_ACCESSORY_ID#></label>
                     <input type="text" name="homebridge_id" value="<#HOMEBRIDGE_ID#>" id="homebridge_id" class="form-control">
                 </div>
 				<a href="#" onClick="$('#mqtt_settings').toggle();return false;" class="btn btn-default"><i class="glyphicon glyphicon-wrench"></i> <#LANG_SETUP#> MQTT</a>
 				<div style="display:none" id='mqtt_settings'>
 					&nbsp;
 					<div class="form-group[#if ERR_MQTT_HOST#] has-error[#endif#]">
-						<label for="mqtt_host">MQTT host:</label>
+						<label for="mqtt_host"><#LANG_HOMEKIT_MQTT_HOST#></label>
 						<input type="text" name="mqtt_host" value="[#MQTT_HOST#]" class="form-control">
 					</div>
 					<div class="form-group[#if ERR_MQTT_PORT#] has-error[#endif#]">
-						<label for="mqtt_port">MQTT port:</label>
+						<label for="mqtt_port"><#LANG_HOMEKIT_MQTT_PORT#></label>
 						<input type="text" name="mqtt_port" value="[#MQTT_PORT#]" class="form-control">
 					</div>
 					<div class="form-group[#if ERR_MQTT_QUERY#] has-error[#endif#]">
-						<label for="mqtt_query">MQTT base topic:</label>
+						<label for="mqtt_query"><#LANG_HOMEKIT_MQTT_BASE_TOPIC#></label>
 						<input type="text" name="mqtt_query" value="[#MQTT_QUERY#]" class="form-control">
 					</div>
 					<div class="form-group>
-						<label class="control-label">Authorization required:</label>
+						<label class="control-label"><#LANG_HOMEKIT_AUTH_REQUIRED#></label>
 						<input type="radio" value="1" name="mqtt_auth" [#if MQTT_AUTH="1"#] checked[#endif#]> <#LANG_YES#>
 						<input type="radio" value="0" name="mqtt_auth" [#if MQTT_AUTH!="1"#] checked[#endif#]> <#LANG_NO#>
 						<br/>&nbsp;
@@ -68,7 +68,7 @@
 				</div>
 				<div class="form-group">
 					</br>
-					<button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_UPDATE#></button>
+					<button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_UPDATE#></button>
 					<input type="hidden" name="view_mode" value="update_settings">
 					<input type="hidden" name="mode" value="update">
 				</div>
@@ -79,7 +79,7 @@
 </div>
 
 <div>
-    Homebridge Service status:
+    <#LANG_HOMEKIT_SERVICE_STATUS#>
 
     <script language="javascript">
         var statusTimer;

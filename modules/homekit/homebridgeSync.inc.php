@@ -1,4 +1,5 @@
 <?php
+include_once(dirname(__FILE__) . '/homekit_text.inc.php');
 // thanks to https://github.com/cflurin/homebridge-mqtt
 
 if (defined('DISABLE_SIMPLE_DEVICES') && DISABLE_SIMPLE_DEVICES == 1) return;
@@ -12,7 +13,7 @@ if (isset($device_id) && $device_id != 0) {
 }
 $devices = SQLSelect("SELECT * FROM devices WHERE $qry");
 $total = count($devices);
-DebMes("Syncing devices (total: $total)", 'homebridge');
+DebMes(sprintf(homekit_text('HOMEKIT_LOG_SYNCING_DEVICES', 'Syncing devices (total: %d)'), $total), 'homebridge');
 for ($i = 0; $i < $total; $i++) {
 
     if ($devices[$i]['LINKED_OBJECT'] == '') {
@@ -24,7 +25,7 @@ for ($i = 0; $i < $total; $i++) {
 
     if ($devices[$i]['SYSTEM_DEVICE'] || $devices[$i]['ARCHIVED']) {
         if ($debug_sync) {
-            DebMes("HomeBridge.to_remove: " . json_encode($payload), 'homebridge');
+            DebMes(sprintf(homekit_text('HOMEKIT_LOG_TO_REMOVE', 'HomeBridge.to_remove: %s'), json_encode($payload)), 'homebridge');
         }
 		addToOperationsQueue("homekit_queue", "remove", json_encode($payload, JSON_UNESCAPED_UNICODE));
         continue;
@@ -32,7 +33,7 @@ for ($i = 0; $i < $total; $i++) {
 
     if ($force_refresh) {
         if ($debug_sync) {
-            DebMes("HomeBridge.to_remove: " . json_encode($payload), 'homebridge');
+            DebMes(sprintf(homekit_text('HOMEKIT_LOG_TO_REMOVE', 'HomeBridge.to_remove: %s'), json_encode($payload)), 'homebridge');
         }
 		addToOperationsQueue("homekit_queue", "remove", json_encode($payload, JSON_UNESCAPED_UNICODE));
     }
